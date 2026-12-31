@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <base href="/DevToolsHub.github.io/">
+
+  <title>Home | DevTools Hub</title>
+
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="./">
+      <span class="brand-icon">⌘</span>
+      <span>DevTools <b>Hub</b></span>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+      <a class="nav-link active" data-page="home" href="home/">
+        <span>⌂</span>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-link" data-page="tools" href="tools/">
+        <span>▦</span>
+        <span>All Tools</span>
+      </a>
+
+      <a class="nav-link" data-page="favorites" href="favorites/">
+        <span>☆</span>
+        <span>Favorites</span>
+      </a>
+
+      <a class="nav-link" data-page="history" href="history/">
+        <span>◷</span>
+        <span>History</span>
+      </a>
+    </nav>
+
+    <div class="nav-label">PREFERENCES</div>
+
+    <nav>
+      <a class="nav-link" data-page="settings" href="settings/">
+        <span>⚙</span>
+        <span>Settings</span>
+      </a>
+
+      <a class="nav-link" data-page="about" href="about/">
+        <span>ⓘ</span>
+        <span>About</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-version">
+        <strong>DevTools Hub</strong>
+        <span>Version 1.0.0</span>
+        <span>Made for developers.</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menuButton">
+        ☰
+      </button>
+
+      <div class="breadcrumb">
+        Workspace / Home
+      </div>
+
+      <div class="top-actions">
+        <button class="small-button" id="themeButton">
+          ☀ Light mode
+        </button>
+
+        <button class="small-button" id="languageButton">
+          TR
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="eyebrow">
+        YOUR DEVELOPER WORKSPACE
+      </div>
+
+      <h1>
+        Everything you need.<br>
+        <span class="gradient">One workspace.</span>
+      </h1>
+
+      <p class="description">
+        A collection of simple, powerful tools designed to make
+        your development workflow faster, easier and more productive.
+      </p>
+
+      <div class="search-box">
+        <span>⌕</span>
+
+        <input
+          type="search"
+          id="homeSearch"
+          placeholder="Search developer tools..."
+          autocomplete="off"
+        >
+
+        <span>⌘ K</span>
+      </div>
+
+    </section>
+
+    <!-- POPULAR TOOLS -->
+    <section>
+
+      <div class="section-heading">
+        <h2>Popular Tools</h2>
+        <a href="tools/">
+          <span>View all →</span>
+        </a>
+      </div>
+
+      <div class="tools-grid" id="homeTools">
+
+        <a class="tool-card" href="tools/json-formatter/">
+          <div class="tool-icon">{ }</div>
+          <h3>JSON Formatter</h3>
+          <p>Format and beautify JSON data instantly.</p>
+        </a>
+
+        <a class="tool-card" href="tools/base64/">
+          <div class="tool-icon">64</div>
+          <h3>Base64 Encoder</h3>
+          <p>Encode and decode Base64 strings.</p>
+        </a>
+
+        <a class="tool-card" href="tools/uuid-generator/">
+          <div class="tool-icon">#</div>
+          <h3>UUID Generator</h3>
+          <p>Generate unique identifiers in seconds.</p>
+        </a>
+
+        <a class="tool-card" href="tools/qr-generator/">
+          <div class="tool-icon">▦</div>
+          <h3>QR Code Generator</h3>
+          <p>Create QR codes from text or URLs.</p>
+        </a>
+
+        <a class="tool-card" href="tools/color-converter/">
+          <div class="tool-icon">◉</div>
+          <h3>Color Converter</h3>
+          <p>Convert HEX, RGB and HSL color values.</p>
+        </a>
+
+        <a class="tool-card" href="tools/timestamp/">
+          <div class="tool-icon">◷</div>
+          <h3>Timestamp Converter</h3>
+          <p>Convert Unix timestamps to readable dates.</p>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section>
+
+      <div class="section-heading">
+        <h2>Why DevTools Hub?</h2>
+      </div>
+
+      <div class="tools-grid">
+
+        <div class="tool-card">
+          <div class="tool-icon">⚡</div>
+          <h3>Fast by design</h3>
+          <p>Lightweight tools with a clean and responsive interface.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">◈</div>
+          <h3>Privacy first</h3>
+          <p>Your data stays in your browser whenever possible.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">⌘</div>
+          <h3>One workspace</h3>
+          <p>Your essential developer utilities in one place.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 DevTools Hub</span>
+      <span>Built for developers.</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+const search = document.getElementById("homeSearch");
+const cards = document.querySelectorAll("#homeTools .tool-card");
+
+search.addEventListener("input", () => {
+  const query = search.value.toLowerCase().trim();
+
+  cards.forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(query)
+        ? ""
+        : "none";
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if (
+    (event.metaKey || event.ctrlKey) &&
+    event.key.toLowerCase() === "k"
+  ) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+</script>
+
+</body>
+</html>
