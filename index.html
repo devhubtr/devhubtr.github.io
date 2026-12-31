@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>DevTools Hub</title>
+<style>
+:root {
+  --bg: #090d18;
+  --panel: #101727;
+  --panel2: #151f32;
+  --border: #222e43;
+  --text: #edf2ff;
+  --muted: #8995aa;
+  --accent: #7667ff;
+  --accent2: #a18bff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.layout { min-height: 100vh; display: flex; }
+.sidebar {
+  width: 245px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #0c1220;
+  border-right: 1px solid var(--border);
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 9px 30px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+.logo-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #7766ff, #a58aff);
+  color: white;
+  font-size: 19px;
+}
+.nav-label {
+  color: #68758c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 14px 11px 9px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 2px 0;
+  transition: .2s;
+}
+.nav-link:hover, .nav-link.active {
+  background: #1b2140;
+  color: white;
+}
+.nav-link.active { box-shadow: inset 2px 0 var(--accent); }
+.nav-icon { width: 18px; text-align: center; }
+.sidebar-bottom { margin-top: auto; }
+.version {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.version strong { color: var(--text); }
+.main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 34px 5%;
+  max-width: 1600px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 45px;
+}
+.breadcrumb { color: var(--muted); font-size: 12px; }
+.top-actions { display: flex; gap: 9px; }
+.small-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.small-btn:hover { border-color: var(--accent); }
+.hero { max-width: 760px; margin-bottom: 42px; }
+.eyebrow {
+  color: var(--accent2);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 17px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 0 0 17px;
+}
+.gradient {
+  background: linear-gradient(90deg, #8c7cff, #c1a4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 570px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 16px;
+  max-width: 590px;
+  margin-top: 27px;
+}
+.search span { color: var(--muted); }
+.search input {
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: 0;
+  outline: 0;
+  padding: 15px 0;
+  font-size: 13px;
+}
+.search input::placeholder { color: #68758c; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.section-heading h2 { font-size: 17px; margin: 0; }
+.section-heading span { color: var(--muted); font-size: 11px; }
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tool-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+  min-height: 145px;
+  transition: .2s;
+}
+.tool-card:hover {
+  transform: translateY(-3px);
+  border-color: #6558ca;
+  background: #131d31;
+}
+.tool-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #252344;
+  color: #b7aaff;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+.tool-card h3 { font-size: 13px; margin: 0 0 8px; }
+.tool-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+.category { margin-top: 37px; }
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+  padding: 23px 0;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+}
+.mobile-menu { display: none; }
+@media(max-width: 1000px) {
+  .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 700px) {
+  .sidebar { display: none; }
+  .main { margin: 0; width: 100%; padding: 22px 19px; }
+  .mobile-menu { display: inline-block; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .topbar { margin-bottom: 35px; }
+  h1 { letter-spacing: -1.3px; }
+  .footer { gap: 12px; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="logo" href="./">
+      <span class="logo-icon">⌘</span>
+      <span>DevTools <span class="gradient">Hub</span></span>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link active" href="./"><span class="nav-icon">⌂</span>Home</a>
+    <a class="nav-link" href="./tools/"><span class="nav-icon">▦</span>All Tools</a>
+    <a class="nav-link" href="./favorites/"><span class="nav-icon">☆</span>Favorites</a>
+    <a class="nav-link" href="./history/"><span class="nav-icon">◷</span>History</a>
+
+    <div class="nav-label">PREFERENCES</div>
+    <a class="nav-link" href="./settings/"><span class="nav-icon">⚙</span>Settings</a>
+    <a class="nav-link" href="./about/"><span class="nav-icon">ⓘ</span>About</a>
+
+    <div class="sidebar-bottom">
+      <div class="version">
+        <strong>DevTools Hub</strong><br>
+        Your developer workspace.<br>
+        <span>Version 1.0.0</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button class="small-btn mobile-menu" onclick="toggleMenu()">☰</button>
+        Workspace / Home
+      </div>
+      <div class="top-actions">
+        <button class="small-btn" onclick="toggleTheme()" id="themeBtn">☀ Light mode</button>
+        <button class="small-btn" onclick="changeLanguage()" id="langBtn">TR</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">YOUR DEVELOPER WORKSPACE</div>
+      <h1>Everything you need.<br><span class="gradient">One workspace.</span></h1>
+      <p>
+        A collection of simple, powerful tools designed to make your
+        development workflow faster, easier and more productive.
+      </p>
+
+      <div class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Search developer tools..."
+          oninput="searchTools()">
+        <span>⌘ K</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Popular Tools</h2>
+        <span>Explore your workspace</span>
+      </div>
+      <div class="tools-grid" id="toolsGrid">
+        <a class="tool-card" href="./tools/json-formatter/">
+          <div class="tool-icon">{ }</div>
+          <h3>JSON Formatter</h3>
+          <p>Format and beautify JSON data instantly.</p>
+        </a>
+        <a class="tool-card" href="./tools/base64/">
+          <div class="tool-icon">64</div>
+          <h3>Base64 Encoder</h3>
+          <p>Encode and decode Base64 strings.</p>
+        </a>
+        <a class="tool-card" href="./tools/uuid-generator/">
+          <div class="tool-icon">#</div>
+          <h3>UUID Generator</h3>
+          <p>Generate unique identifiers in seconds.</p>
+        </a>
+        <a class="tool-card" href="./tools/qr-generator/">
+          <div class="tool-icon">▦</div>
+          <h3>QR Code Generator</h3>
+          <p>Create QR codes from text or URLs.</p>
+        </a>
+        <a class="tool-card" href="./tools/color-converter/">
+          <div class="tool-icon">◉</div>
+          <h3>Color Converter</h3>
+          <p>Convert HEX, RGB and HSL color values.</p>
+        </a>
+        <a class="tool-card" href="./tools/timestamp/">
+          <div class="tool-icon">◷</div>
+          <h3>Timestamp Converter</h3>
+          <p>Convert Unix timestamps to readable dates.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="category">
+      <div class="section-heading">
+        <h2>Built for developers</h2>
+        <span>Simple. Fast. Private.</span>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">⚡</div>
+          <h3>Fast by design</h3>
+          <p>Lightweight tools with a clean and responsive interface.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">◈</div>
+          <h3>Privacy first</h3>
+          <p>Your data stays in your browser whenever possible.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">⌘</div>
+          <h3>One workspace</h3>
+          <p>Your essential developer utilities in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 DevTools Hub</span>
+      <span>Made for developers.</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+const translations = {
+  en: {
+    home: "Home", tools: "All Tools", favorites: "Favorites",
+    history: "History", settings: "Settings", about: "About",
+    eyebrow: "YOUR DEVELOPER WORKSPACE",
+    title: "Everything you need.",
+    title2: "One workspace.",
+    description: "A collection of simple, powerful tools designed to make your development workflow faster, easier and more productive.",
+    search: "Search developer tools...",
+    popular: "Popular Tools"
+  },
+  tr: {
+    home: "Ana Sayfa", tools: "Tüm Araçlar", favorites: "Favoriler",
+    history: "Geçmiş", settings: "Ayarlar", about: "Hakkında",
+    eyebrow: "GELİŞTİRİCİ ÇALIŞMA ALANIN",
+    title: "İhtiyacın olan her şey.",
+    title2: "Tek bir çalışma alanında.",
+    description: "Geliştirme sürecini daha hızlı, kolay ve verimli hale getirmek için tasarlanmış güçlü araçlar.",
+    search: "Geliştirici araçlarında ara...",
+    popular: "Popüler Araçlar"
+  }
+};
+
+let language = localStorage.getItem("dth-language") || "en";
+let light = localStorage.getItem("dth-theme") === "light";
+
+function applyLanguage() {
+  const t = translations[language];
+  const links = document.querySelectorAll(".nav-link");
+  const keys = ["home", "tools", "favorites", "history", "settings", "about"];
+
+  links.forEach((link, i) => {
+    const icon = link.querySelector(".nav-icon");
+    link.innerHTML = "";
+    link.appendChild(icon);
+    link.append(" " + t[keys[i]]);
+  });
+
+  document.querySelector(".eyebrow").textContent = t.eyebrow;
+  document.querySelector("h1").innerHTML =
+    `${t.title}<br><span class="gradient">${t.title2}</span>`;
+  document.querySelector(".hero p").textContent = t.description;
+  document.getElementById("searchInput").placeholder = t.search;
+  document.querySelector(".section-heading h2").textContent = t.popular;
+  document.getElementById("langBtn").textContent = language === "en" ? "TR" : "EN";
+}
+
+function changeLanguage() {
+  language = language === "en" ? "tr" : "en";
+  localStorage.setItem("dth-language", language);
+  applyLanguage();
+}
+
+function applyTheme() {
+  if (light) {
+    document.documentElement.style.setProperty("--bg", "#f4f6fb");
+    document.documentElement.style.setProperty("--panel", "#ffffff");
+    document.documentElement.style.setProperty("--panel2", "#edf0f8");
+    document.documentElement.style.setProperty("--border", "#dce2ed");
+    document.documentElement.style.setProperty("--text", "#182033");
+    document.documentElement.style.setProperty("--muted", "#657087");
+    document.getElementById("themeBtn").textContent = "☾ Dark mode";
+  } else {
+    ["--bg", "--panel", "--panel2", "--border", "--text", "--muted"]
+      .forEach((key, i) => {
+        const values = ["#090d18", "#101727", "#151f32", "#222e43", "#edf2ff", "#8995aa"];
+        document.documentElement.style.setProperty(key, values[i]);
+      });
+    document.getElementById("themeBtn").textContent = "☀ Light mode";
+  }
+}
+
+function toggleTheme() {
+  light = !light;
+  localStorage.setItem("dth-theme", light ? "light" : "dark");
+  applyTheme();
+}
+
+function searchTools() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll("#toolsGrid .tool-card").forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+  });
+}
+
+function toggleMenu() {
+  const sidebar = document.querySelector(".sidebar");
+  sidebar.style.display = sidebar.style.display === "flex" ? "none" : "flex";
+  sidebar.style.zIndex = "10";
+}
+
+document.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    document.getElementById("searchInput").focus();
+  }
+});
+
+applyLanguage();
+applyTheme();
+</script>
+</body>
+</html>
